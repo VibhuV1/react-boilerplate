@@ -9,17 +9,13 @@
 
 <div align="center">
   <!-- Build Status -->
-  <a href="https://github.com/react-boilerplate/react-boilerplate/actions/workflows/ci.yml">
-    <img src="https://github.com/react-boilerplate/react-boilerplate/actions/workflows/ci.yml/badge.svg" alt="Build Status" />
+  <a href="https://github.com/VibhuV1/react-boilerplate/actions/workflows/ci.yml">
+    <img src="https://github.com/VibhuV1/react-boilerplate/actions/workflows/ci.yml/badge.svg?branch=master" alt="Build Status" />
   </a>
   <!-- Test Coverage -->
-  <a href="https://coveralls.io/r/react-boilerplate/react-boilerplate">
-    <img src="https://coveralls.io/repos/github/react-boilerplate/react-boilerplate/badge.svg" alt="Test Coverage" />
+  <a href="https://coveralls.io/github/VibhuV1/react-boilerplate">
+    <img src="https://coveralls.io/repos/github/VibhuV1/react-boilerplate/badge.svg?branch=master" alt="Test Coverage" />
   </a>
-  <a href="https://spectrum.chat/react-boilerplate">
-  <img alt="Chat with us on Spectrum" src="https://withspectrum.github.io/badge/badge.svg" />
-</a>
-
 </div>
 <div align="center">
     <!-- Backers -->
@@ -38,8 +34,12 @@
 <br />
 
 <div align="center">
-  <sub>Created by <a href="https://twitter.com/mxstbr">Max Stoiber</a> and maintained with ❤️ by an amazing <a href="https://github.com/orgs/react-boilerplate/people">team of developers</a>.</sub>
+  <sub>Created by <a href="https://twitter.com/mxstbr">Max Stoiber</a> and built with ❤️ by an amazing <a href="https://github.com/orgs/react-boilerplate/people">team of developers</a>. This fork is maintained by <a href="https://github.com/VibhuV1">VibhuV1</a>.</sub>
 </div>
+
+> **This is the maintained v5 of react-boilerplate:** Node 24, React 19, webpack 5, Vitest and ESLint 10.
+> Already have an app built on v3 or v4? A script does most of the upgrade for you: see
+> [Migrating to v5](docs/general/migrating-to-v5.md).
 
 ## Features
 
@@ -83,8 +83,8 @@ But wait... there's more!
 - _The fastest fonts:_ Say goodbye to vacant text.
 - _Stay fast_: Profile your app's performance from the comfort of your command
   line!
-- _Catch problems:_ AppVeyor and TravisCI setups included by default, so your
-  tests get run automatically on Windows and Unix.
+- _Catch problems:_ A GitHub Actions setup is included by default, so your tests
+  get run automatically on every pull request.
 
 There’s also a <a href="https://vimeo.com/168648012">fantastic video</a> on how to structure your React apps with scalability in mind. It provides rationale for the majority of boilerplate's design decisions.
 
@@ -93,7 +93,7 @@ There’s also a <a href="https://vimeo.com/168648012">fantastic video</a> on ho
 ## Quick start
 
 1.  Make sure that you have Node.js v24.15 or above (current LTS) and npm v11 or above installed (`nvm install 24 && nvm alias default 24`).
-2.  Clone this repo using `git clone --depth=1 https://github.com/react-boilerplate/react-boilerplate.git <YOUR_PROJECT_NAME>`
+2.  Clone this repo using `git clone --depth=1 https://github.com/VibhuV1/react-boilerplate.git <YOUR_PROJECT_NAME>`
 3.  Move to the appropriate directory: `cd <YOUR_PROJECT_NAME>`.<br />
 4.  Run `npm run setup` in order to install dependencies and clean the git repo.<br />
     _At this point you can run `npm start` to see the example app at `http://localhost:3000`._
@@ -112,16 +112,18 @@ Now you're ready to rumble!
 - [Styling](docs/css): How to work with the CSS tooling
 - [Your app](docs/js): Supercharging your app with Routing, Redux, simple
   asynchronicity helpers, etc.
+- [**Migrating to v5**](docs/general/migrating-to-v5.md): Upgrading an app built on an older version.
 - [**Troubleshooting**](docs/general/gotchas.md): Solutions to common problems faced by developers.
 
-## Ongoing Work
+## About this fork
 
-In between [releases](https://github.com/react-boilerplate/react-boilerplate/releases), we work on the `dev` branch and rarely ever update `master`. For that reason, it sometimes look like the repo isn't actively maintained. This isn't the case, React Boilerplate is alive and kicking.
+This is a maintained continuation of [react-boilerplate](https://github.com/react-boilerplate/react-boilerplate), which last had a
+release in 2019. It keeps the architecture (redux-saga, injected reducers and sagas, generators,
+i18n) and brings everything underneath it up to date.
 
-Please feel free to check out:
-
-- our [`dev` branch](https://github.com/react-boilerplate/react-boilerplate/tree/dev) for the latest updates. You are always welcome to use it as the basis for your project. We only merge to `dev` projects which are fully ready.
-- our open [issues](https://github.com/react-boilerplate/react-boilerplate/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc) and [pull requests](https://github.com/react-boilerplate/react-boilerplate/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc) to see what we are currently working on. Suggestions and contributions are always welcome!
+- Work is merged to `master` once it passes the full test suite and a production build.
+- [Pull requests](https://github.com/VibhuV1/react-boilerplate/pulls) are welcome.
+- The original project's [issues](https://github.com/react-boilerplate/react-boilerplate/issues) are still a useful archive.
 
 ## Contributors
 
