@@ -18,23 +18,23 @@ Immer will produce the nextState based on the mutations to the draft state. (See
 The Immer package exposes the `produce` function which we use in the following way inside our reducers:
 
 ```JS
-import produce from 'immer';
+import { produce } from 'immer';
 import { SOME_ACTION, SOME_OTHER_ACTION } from './actions';
 
 // […]
 
-/* eslint-disable default-case, no-param-reassign */
-const myReducer = (state = initialState, action) =>
-  produce(state, draft => {
-    switch (action.type) {
-      case SOME_ACTION:
-        draft.myData = action.payload;
-        break;
-      case SOME_OTHER_ACTION:
-        draft.myData.message = action.payload;
-        break;
-    }
-  });
+const initialState = {};
+
+const myReducer = produce((draft, action) => {
+  switch (action.type) {
+    case SOME_ACTION:
+      draft.myData = action.payload;
+      break;
+    case SOME_OTHER_ACTION:
+      draft.myData.message = action.payload;
+      break;
+  }
+}, initialState);
 ```
 
 We use [`reselect`](./reselect.md) to efficiently cache our computed application

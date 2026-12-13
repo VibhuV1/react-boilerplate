@@ -4,10 +4,8 @@ These are some things to be aware of when using this boilerplate.
 
 - [Special images in HTML files](#special-images-in-html-files)
 - [Load reducers optimistically](#load-reducers-optimistically)
-- [Exclude modules from Babel processing](#exclude-modules-from-babel-processing)
 - [Running tests in `watch` mode](#running-tests-in-watch-mode)
 - [When in doubt, re-install!](#when-in-doubt-re-install)
-- [Cleaning up Jest cache](#cleaning-up-jest-cache)
 - [Using short_name in Web App manifest](#using-short_name-in-web-app-manifest)
 
 ## Special images in HTML files
@@ -56,26 +54,6 @@ export default function createReducer(injectedReducers = {}) {
 }
 ```
 
-## Exclude modules from Babel processing
-
-You need to exclude packages which are not intended to be processed by babel. For e.g. Server packages such as 'express' or a CSS file. Just add the package name to `exclude` array in `internals/config.js` and you're all set!
-
-```js
-// in internals/config.js
-
-exclude: [
-  'chalk',
-  'compression',
-  'cross-env',
-  'express',
-  'ip',
-  'minimist',
-  'sanitize.css',
-  'your-unwanted-package', <- add your-unwanted-package
-  ...
-]
-```
-
 ## Running tests in `watch` mode
 
 If you are unable to run tests in watch mode, you may have to install `watchman` for this to work. If you're using a Mac, simply run `brew install watchman`
@@ -101,10 +79,6 @@ Re-install dependencies
 Build project
 
 - `npm run build`
-
-## Cleaning up Jest cache
-
-By default, Jest caches transformed modules, which may lead to faulty coverage reports. To prevent this, you'll have to clear the cache by running `npm run test -- --no-cache` as pointed out in [Jest docs](https://facebook.github.io/jest/docs/cli.html#cache)
 
 ## Using short_name in Web App manifest
 

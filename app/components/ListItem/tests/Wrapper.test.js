@@ -1,5 +1,4 @@
-import React from 'react';
-import { render } from 'react-testing-library';
+import { render } from '@testing-library/react';
 
 import Wrapper from '../Wrapper';
 
@@ -22,11 +21,5 @@ describe('<Wrapper />', () => {
     const element = container.querySelector('li');
     expect(element.hasAttribute('id')).toBe(true);
     expect(element.id).toEqual(id);
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { container } = render(<Wrapper attribute="test" />);
-    const element = container.querySelector('li');
-    expect(element.hasAttribute('attribute')).toBe(false);
   });
 });

@@ -2,14 +2,24 @@
  * Test store addons
  */
 
-import { browserHistory } from 'react-router';
 import configureStore from '../configureStore';
 
 describe('configureStore', () => {
   let store;
 
   beforeAll(() => {
-    store = configureStore({}, browserHistory);
+    store = configureStore({});
+  });
+
+  it('should return a redux store', () => {
+    expect(store).toEqual(
+      expect.objectContaining({
+        dispatch: expect.any(Function),
+        subscribe: expect.any(Function),
+        getState: expect.any(Function),
+        replaceReducer: expect.any(Function),
+      }),
+    );
   });
 
   describe('injectedReducers', () => {
@@ -26,7 +36,7 @@ describe('configureStore', () => {
 
   describe('runSaga', () => {
     it('should contain a hook for `sagaMiddleware.run`', () => {
-      expect(typeof store.runSaga).toEqual('function');
+      expect(typeof store.runSaga).toBe('function');
     });
   });
 });

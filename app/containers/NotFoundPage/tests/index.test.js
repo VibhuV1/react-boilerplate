@@ -2,8 +2,7 @@
  * Testing the NotFoundPage
  */
 
-import React from 'react';
-import { render } from 'react-testing-library';
+import { render } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 
 import NotFound from '../index';
@@ -16,6 +15,6 @@ describe('<NotFound />', () => {
         <NotFound />
       </IntlProvider>,
     );
-    expect(queryByText(messages.header.defaultMessage)).not.toBeNull();
+    expect(queryByText(messages.header.defaultMessage)).toBeInTheDocument();
   });
 });

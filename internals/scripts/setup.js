@@ -1,20 +1,27 @@
 #!/usr/bin/env node
 
-const shell = require('shelljs');
 const { exec } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const readline = require('readline');
-const compareVersions = require('compare-versions');
-const chalk = require('chalk');
+const { compareVersions } = require('compare-versions');
+const { styleText } = require('node:util');
 
 const animateProgress = require('./helpers/progress');
 const addCheckMark = require('./helpers/checkmark');
 const addXMark = require('./helpers/xmark');
-const npmConfig = require('./helpers/get-npm-config');
-
-process.stdin.resume();
-process.stdin.setEncoding('utf8');
+const {
+  requiredNpmVersion,
+  requiredNodeVersion,
+} = require('./helpers/get-required-node-npm-versions');
+const {
+  initGitRepository,
+  addToGitRepository,
+  commitToGitRepository,
+  hasGitRepository,
+  checkIfRepositoryIsAClone,
+  removeGitRepository,
+} = require('./helpers/git-utils');
 
 process.stdout.write('\n');
 let interval = -1;
@@ -32,81 +39,31 @@ function deleteFileInCurrentDir(file) {
 }
 
 /**
- * Checks if we are under Git version control
- * @returns {Promise<boolean>}
- */
-function hasGitRepository() {
-  return new Promise((resolve, reject) => {
-    exec('git status', (err, stdout) => {
-      if (err) {
-        reject(new Error(err));
-      }
-
-      const regex = new RegExp(/fatal:\s+Not\s+a\s+git\s+repository/, 'i');
-
-      /* eslint-disable-next-line no-unused-expressions */
-      regex.test(stdout) ? resolve(false) : resolve(true);
-    });
-  });
-}
-
-/**
- * Checks if this is a clone from our repo
- * @returns {Promise<any>}
- */
-function checkIfRepositoryIsAClone() {
-  return new Promise((resolve, reject) => {
-    exec('git remote -v', (err, stdout) => {
-      if (err) {
-        reject(new Error(err));
-      }
-
-      const isClonedRepo = stdout
-        .split(/\r?\n/)
-        .map(line => line.trim())
-        .filter(line => line.startsWith('origin'))
-        .filter(line => /react-boilerplate\/react-boilerplate\.git/.test(line))
-        .length;
-
-      resolve(!!isClonedRepo);
-    });
-  });
-}
-
-/**
- * Remove the current Git repository
- * @returns {Promise<any>}
- */
-function removeGitRepository() {
-  return new Promise((resolve, reject) => {
-    try {
-      shell.rm('-rf', '.git/');
-      resolve();
-    } catch (err) {
-      reject(err);
-    }
-  });
-}
-
-/**
  * Ask user if he wants to start with a new repository
  * @returns {Promise<boolean>}
  */
 function askUserIfWeShouldRemoveRepo() {
   return new Promise(resolve => {
-    process.stdout.write(
-      '\nDo you want to start with a new repository? [Y/n] ',
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+    let answered = false;
+    rl.question(
+      '\nDo you want to delete the current git repository and create a new one? [Y/n] ',
+      input => {
+        answered = true;
+        rl.close();
+        resolve((input.trim().toLowerCase() || 'y') === 'y');
+      },
     );
-    process.stdin.resume();
-    process.stdin.on('data', pData => {
-      const answer =
-        pData
-          .toString()
-          .trim()
-          .toLowerCase() || 'y';
-
-      /* eslint-disable-next-line no-unused-expressions */
-      answer === 'y' ? resolve(true) : resolve(false);
+    // No terminal to answer on (CI, piped input that already ended):
+    // keep the existing repository instead of exiting silently
+    rl.on('close', () => {
+      if (!answered) {
+        process.stdout.write('\nNo answer received, keeping the repository.\n');
+        resolve(false);
+      }
     });
   });
 }
@@ -161,7 +118,7 @@ function checkNodeVersion(minimalNodeVersion) {
       } else if (compareVersions(nodeVersion, minimalNodeVersion) === -1) {
         reject(
           new Error(
-            `You need Node.js v${minimalNodeVersion} or above but you have v${nodeVersion}`,
+            `You need Node v${minimalNodeVersion} or above but you have v${nodeVersion}`,
           ),
         );
       }
@@ -223,54 +180,6 @@ function installPackages() {
 }
 
 /**
- * Initialize a new Git repository
- * @returns {Promise<any>}
- */
-function initGitRepository() {
-  return new Promise((resolve, reject) => {
-    exec('git init', (err, stdout) => {
-      if (err) {
-        reject(new Error(err));
-      } else {
-        resolve(stdout);
-      }
-    });
-  });
-}
-
-/**
- * Add all files to the new repository
- * @returns {Promise<any>}
- */
-function addToGitRepository() {
-  return new Promise((resolve, reject) => {
-    exec('git add .', (err, stdout) => {
-      if (err) {
-        reject(new Error(err));
-      } else {
-        resolve(stdout);
-      }
-    });
-  });
-}
-
-/**
- * Initial Git commit
- * @returns {Promise<any>}
- */
-function commitToGitRepository() {
-  return new Promise((resolve, reject) => {
-    exec('git commit -m "Initial commit"', (err, stdout) => {
-      if (err) {
-        reject(new Error(err));
-      } else {
-        resolve(stdout);
-      }
-    });
-  });
-}
-
-/**
  * Report the the given error and exits the setup
  * @param {string} error
  */
@@ -279,7 +188,7 @@ function reportError(error) {
 
   if (error) {
     process.stdout.write('\n\n');
-    addXMark(() => process.stderr.write(chalk.red(` ${error}\n`)));
+    addXMark(() => process.stderr.write(styleText('red', ` ${error}\n`)));
     process.exit(1);
   }
 }
@@ -289,7 +198,7 @@ function reportError(error) {
  */
 function endProcess() {
   clearInterval(interval);
-  process.stdout.write(chalk.blue('\n\nDone!\n'));
+  process.stdout.write(styleText('blue', '\n\nDone!\n'));
   process.exit(0);
 }
 
@@ -299,17 +208,10 @@ function endProcess() {
 (async () => {
   const repoRemoved = await cleanCurrentRepository();
 
-  // Take the required Node and NPM version from package.json
-  const {
-    engines: { node, npm },
-  } = npmConfig;
-
-  const requiredNodeVersion = node.match(/([0-9.]+)/g)[0];
   await checkNodeVersion(requiredNodeVersion).catch(reason =>
     reportError(reason),
   );
 
-  const requiredNpmVersion = npm.match(/([0-9.]+)/g)[0];
   await checkNpmVersion(requiredNpmVersion).catch(reason =>
     reportError(reason),
   );

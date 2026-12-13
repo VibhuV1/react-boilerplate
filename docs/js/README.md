@@ -8,7 +8,7 @@ via [`reselect`](reselect.md).
 
 For managing asynchronous flows (e.g. logging in) we use [`redux-saga`](redux-saga.md).
 
-For routing, we use [`react-router` in combination with `connected-react-router`](routing.md).
+For routing, we use [`react-router` in combination with `redux-first-history`](routing.md).
 
 We include a generator for components, containers, sagas, routes and selectors.
 Run `npm run generate` to choose from the available generators, and automatically
@@ -23,6 +23,7 @@ add new parts of your application!
 - [Immer](immer.md)
 - [reselect](reselect.md)
 - [redux-saga](redux-saga.md)
+- [redux-injectors](redux-injectors.md)
 - [react-intl](i18n.md)
 - [routing](routing.md)
 - [Asynchronously loaded components](async-components.md)
